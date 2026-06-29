@@ -4,9 +4,9 @@ const int select_instrument = 2;
 const int shift_right       = 3;
 const int shift_left        = 4;
 const int place             = 5;
-const int playPin           = A0;  // NEW: play/pause button
+const int playPin           = A0;  
 const int speakerPin        = A5;
-const int instrLedPin       = A1;  // NEW: selected instrument indicator LED
+const int instrLedPin       = A1;  
 
 const int ledPins[8] = {6, 7, 8, 9, 10, 11, 12, 13};
 
@@ -20,13 +20,13 @@ int tracks[4][8] = {
 int  cursorStep       = 0;
 int  cursorInstrument = 0;
 int  playStep         = 0;
-bool isPlaying        = false;  // NEW: playback state
+bool isPlaying        = false;  
 
 bool lastSelectState = HIGH;
 bool lastRightState  = HIGH;
 bool lastLeftState   = HIGH;
 bool lastPlaceState  = HIGH;
-bool lastPlayState   = HIGH;    // NEW
+bool lastPlayState   = HIGH;    
 
 unsigned long lastDebounce = 0;
 const unsigned long DEBOUNCE_MS = 50;
@@ -34,14 +34,6 @@ const unsigned long DEBOUNCE_MS = 50;
 unsigned long lastStepTime = 0;
 const unsigned long STEP_MS = 200;
 
-// ── instrument indicator LED ─────────────────────────────────────────────────
-//
-// Blinks a distinct pattern per selected instrument so you know which
-// track you're on at a glance:
-//   kick  (0) — solid on
-//   snare (1) — fast blink (100ms)
-//   hihat (2) — medium blink (250ms)
-//   clap  (3) — slow blink (500ms)
 
 void updateInstrLed(unsigned long now) {
   bool state;
@@ -54,9 +46,6 @@ void updateInstrLed(unsigned long now) {
   }
   digitalWrite(instrLedPin, state ? HIGH : LOW);
 }
-
-// ── sound functions ──────────────────────────────────────────────────────────
-
 void playKick() {
   for (int f = 180; f > 60; f -= 6) { tone(speakerPin, f); delay(4); }
   noTone(speakerPin);
@@ -87,8 +76,6 @@ void playTrack(int instrument) {
   }
 }
 
-// ── LED display ──────────────────────────────────────────────────────────────
-
 void updateLEDs(bool blinkState) {
   for (int i = 0; i < 8; i++) {
     if (i == cursorStep) {
@@ -100,8 +87,6 @@ void updateLEDs(bool blinkState) {
     }
   }
 }
-
-// ── setup ────────────────────────────────────────────────────────────────────
 
 void setup() {
   pinMode(select_instrument, INPUT_PULLUP);
@@ -118,8 +103,6 @@ void setup() {
     digitalWrite(ledPins[i], LOW);
   }
 }
-
-// ── loop ─────────────────────────────────────────────────────────────────────
 
 void loop() {
   unsigned long now = millis();
@@ -148,7 +131,6 @@ void loop() {
       tracks[cursorInstrument][cursorStep] ^= 1;
     }
 
-    // NEW: toggle play/pause; reset playhead to 0 on each play start
     if (playState == LOW && lastPlayState == HIGH) {
       isPlaying = !isPlaying;
       if (isPlaying) {
@@ -161,11 +143,10 @@ void loop() {
     lastRightState  = rightState;
     lastLeftState   = leftState;
     lastPlaceState  = placeState;
-    lastPlayState   = playState;   // NEW
+    lastPlayState   = playState;  
     lastDebounce    = now;
   }
 
-  // NEW: sequencer only advances while isPlaying is true
   if (isPlaying && now - lastStepTime >= STEP_MS) {
     lastStepTime = now;
     for (int t = 0; t < 4; t++) {
