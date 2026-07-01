@@ -93,9 +93,9 @@ void setup() {
   pinMode(shift_right,       INPUT_PULLUP);
   pinMode(shift_left,        INPUT_PULLUP);
   pinMode(place,             INPUT_PULLUP);
-  pinMode(playPin,           INPUT_PULLUP);  // NEW
+  pinMode(playPin,           INPUT_PULLUP); 
 
-  pinMode(instrLedPin, OUTPUT);              // NEW
+  pinMode(instrLedPin, OUTPUT);   
   digitalWrite(instrLedPin, LOW);
 
   for (int i = 0; i < 8; i++) {
@@ -109,7 +109,7 @@ void loop() {
 
   bool blinkState = (now / 250) % 2;
   updateLEDs(blinkState);
-  updateInstrLed(now);  // NEW: drive the instrument indicator
+  updateInstrLed(now); 
 
   if (now - lastDebounce > DEBOUNCE_MS) {
     bool selState   = digitalRead(select_instrument);
